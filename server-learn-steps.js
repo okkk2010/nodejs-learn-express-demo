@@ -15,6 +15,21 @@ const port = 3000;
 app.set('view engine', 'ejs');
 app.set('views', './views');
 
+app.get('/', (req, res) => {
+    res.send(`
+        <p>실습을 시작하려면 다음 경로 중 하나로 이동하세요:</p>
+        <ul>
+            <li><a href="/level1">Level 1: GET 요청 처리</a></li>
+            <li><a href="/level2">Level 2: POST 요청 처리</a></li>
+            <li><a href="/level3">Level 3: 여러 필드 처리</a></li>
+            <li><a href="/level4">Level 4: 폼 유효성 검사</a></li>
+            <li><a href="/level5">Level 5: 리디렉션</a></li>
+            <li><a href="/level6">Level 6: EJS 템플릿 엔진</a></li>
+            <li><a href="/level7">Level 7: 단일 파일 업로드</a></li>
+            <li><a href="/level8">Level 8: 여러 파일 업로드</a></li>
+        </ul>`);
+});
+
 // ---
 // Level 1: 가장 기본적인 GET 요청 처리
 // HTML: <form action="/submit-get" method="GET">
@@ -30,8 +45,9 @@ app.get('/level1', (req, res) => {
 app.get('/submit-get', (req, res) => {
     // URL: /submit-get?username=nodejs
     const username = req.query.username;
+    const userpassword = req.query.userpassword;
     res.send(`<h1>Level 1: GET 요청 성공!</h1>
-              <p>환영합니다, ${username}님!</p>`);
+              <p>환영합니다, ${username}님 비밀번호${userpassword}!</p>`);
 });
 
 // ---
@@ -52,8 +68,9 @@ app.get('/level2', (req, res) => {
 app.post('/submit-post', (req, res) => {
     // POST 요청으로 받은 폼 데이터는 req.body에 담깁니다.
     const username = req.body.username;
+    const userpassword = req.body.userpassword;
     res.send(`<h1>Level 2: POST 요청 성공!</h1>
-              <p>환영합니다, ${username}님!</p>`);
+              <p>환영합니다, ${username}님!, 비밀번호 ${userpassword}</p>`);
 });
 
 // ---
